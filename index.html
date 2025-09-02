@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lock onto space heat</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right, #1e293b, #0f172a);
+    color: #f1f5f9;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1000px;
+    margin: auto;
+    background: rgba(30,41,59,0.5);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  input, button {
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 8px;
+    border: none;
+  }
+  input {
+    width: 100%;
+    background: rgba(51,65,85,0.7);
+    color: #fff;
+  }
+  button {
+    cursor: pointer;
+    color: #fff;
+  }
+  .btn-blue { background: #3b82f6; }
+  .btn-red { background: #ef4444; }
+  .btn-green { background: #22c55e; }
+  .preview {
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    border-radius: 12px;
+    margin-top: 10px;
+  }
+  svg path {
+    stroke-linecap: round;
+  }
+  .fighting-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255,200,150,0.4), transparent 50%), linear-gradient(180deg, rgba(255,180,120,0.2), rgba(0,0,0,0.7));
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.7s;
+    pointer-events: none;
+  }
+  .fighting-overlay.active {
+    opacity: 1;
+    animation: shadowPulse 4.2s ease-in-out forwards;
+  }
+  @keyframes shadowPulse {
+    0% { opacity: 0; transform: scale(1); }
+    10% { opacity: 1; transform: scale(1.02); }
+    60% { opacity: 1; transform: scale(1.01); }
+    100% { opacity: 0; transform: scale(1); }
+  }
+  .affirmation {
+    margin-top: 10px;
+    font-size: 1.2em;
+    color: #facc15;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+    <div style="background -color: pink; border: 1px solid brown; colour: #fff;"
+<p><strong>List of aliens:</strong></p>
+
+<ul style="colour: light-blue; font-size: 15px;">
+  <li><strong>Umbral Scions</strong> — Entities that fold themselves into shadows, feeding on moments when light loses significance.</li>
+  <li><strong>Nexarch Serpents</strong> — Time-thread weavers that inhabit discarded futures, appearing only when cause collapses.</li>
+  <li><strong>Kelvra Orbs</strong> — Plasma minds that drift between magnetic nodes, carrying fragmented thoughts of extinct suns.</li>
+  <li><strong>Orrh Veilborn</strong> — Whispering beings that emerge in the blur between heat-haze and mirage.</li>
+  <li><strong>Zyth Cradlers</strong> — Lattice-shaped organisms that carry dreaming fragments of other species in crystal pods.</li>
+  <li><strong>Tharos Mist</strong> — Collective clouds of resonance, indistinguishable from morning fog until it resonates your heartbeat.</li>
+  <li><strong>Korrin Eclipsars</strong> — Parasitic silhouettes that overlay your shadow and breathe when you don’t.</li>
+  <li><strong>Chyrrn Filaments</strong> — Filigree beings of silver-thread logic, binding choices into fractal tangles.</li>
+  <li><strong>Aevon Nulls</strong> — Black static entities that erase their observers from memory if stared at too long.</li>
+  <li><strong>Solthren Tidecallers</strong> — Song-based aliens that can only exist near cosmic tidal currents.</li>
+  <li><strong>Velith Spires</strong> — Vertical beings that anchor themselves in auric energy fields like invisible trees.</li>
+  <li><strong>Phoroskin Reeds</strong> — Glass-bodied creatures resonating in wind, mistaken for windchimes.</li>
+  <li><strong>Xyrr Watchers</strong> — Eyeless sentinels that bend presence around them, creating void-circles.</li>
+  <li><strong>Delphic Sprawls</strong> — Entities that write themselves into dreams as entire landscapes.</li>
+  <li><strong>Mirran Folds</strong> — Paper-thin aliens that slip between layers of air and thought.</li>
+  <li><strong>Gravest Emissaries</strong> — Heavy, dark beings that settle where despair pools, catalyzing pressure.</li>
+  <li><strong>Cenith Spinners</strong> — Spiral forms of coiled shadow that generate illusory stars.</li>
+  <li><strong>Vorth Prismatics</strong> — Light-bending organisms that refract psychic impressions into visible color fields.</li>
+  <li><strong>Tarron Wanes</strong> — Entities of diminishing, thriving only where things fade or dissolve.</li>
+  <li><strong>Issel Khyme</strong> — Wave-shaped beings that transmit memory through vibration alone.</li>
+  <li><strong>Noctherm Anchors</strong> — Heat-inhibitors that cool environments by eating thermal light.</li>
+  <li><strong>Orvane Broods</strong> — Insectile thought-clusters that swarm around forgotten names.</li>
+  <li><strong>Drelith Huskers</strong> — Carapace-beings that shed memories as cracked shells.</li>
+  <li><strong>Lazrune Tendrils</strong> — Fibrous shadows that thread through cables, drawing signals into themselves.</li>
+  <li><strong>Ephyr Pulseforms</strong> — Flickering lifeforms that resemble the afterimage of lightning.</li>
+  <li><strong>Mournic Vessels</strong> — Hollow beings that echo grief like a resonant bell.</li>
+  <li><strong>Xantrae Looms</strong> — Aliens that weave realities by splicing alternate echoes.</li>
+  <li><strong>Zerilith Shrikes</strong> — Needle-voices that pierce dreams with shrill callings.</li>
+  <li><strong>Tovarn Fluxes</strong> — Flow-shaped entities that turn still air into rivers.</li>
+  <li><strong>Umbrel Arkons</strong> — Crowned shades that rule over forgotten crossroads.</li>
+  <li><strong>Cyrith Drones</strong> — Swarmers made of sound itself, buzzing as swarms of notes.</li>
+  <li><strong>Ethryn Wells</strong> — Entities that form as bottomless depths inside minds.</li>
+  <li><strong>Phelros Sparks</strong> — Embers of vanished stars drifting as thought-seeds.</li>
+  <li><strong>Krinn Shadefoils</strong> — Veil-like wings that block presence itself.</li>
+  <li><strong>Auran Rifts</strong> — Openings in the field that behave like life.</li>
+  <li><strong>Vorash Glyphers</strong> — Symbol-bodies that rewrite themselves as sigils.</li>
+  <li><strong>Zenor Coldborn</strong> — Entities generated in frost layers of abandoned ruins.</li>
+  <li><strong>Haelith Serapths</strong> — Flame-wrought beings mistaken for angelic presences.</li>
+  <li><strong>Durnth Coils</strong> — Snake-like forms looping endlessly in self-intersections.</li>
+  <li><strong>Orryx Lanterns</strong> — Floating lights that lure travelers into astral fogs.</li>
+  <li><strong>Kyphra Motes</strong> — Dust-sized alien swarms binding into single intentions.</li>
+  <li><strong>Vennmir Tideskins</strong> — Aquatic shadow-forms birthed in dream-seas.</li>
+  <li><strong>Zathros Wards</strong> — Guardian-like fields that patrol psychic borders.</li>
+  <li><strong>Crivon Runnels</strong> — Stream-bodied creatures moving through cracks of thought.</li>
+  <li><strong>Feyr Obelisks</strong> — Still, towering forms that hum silently in auric zones.</li>
+  <li><strong>Ulther Fanes</strong> — Ghost-cathedral organisms forming lit corridors.</li>
+  <li><strong>Myrn Rachids</strong> — Multi-angled arthropod minds of smoke.</li>
+  <li><strong>Trelith Hivers</strong> — Collective bees of resonance instead of honey.</li>
+  <li><strong>Jorren Blanks</strong> — Pure absence forms, negative silhouettes.</li>
+  <li><strong>Savran Lathes</strong> — Sculptor aliens that turn memory into shape.</li>
+  <li><strong>Grath Hollowers</strong> — Cavern-makers inside consciousness.</li>
+  <li><strong>Deymir Spirals</strong> — Energy forms spiraling endlessly inward.</li>
+  <li><strong>Orchel Thorns</strong> — Spiked light-shadows piercing auric membranes.</li>
+  <li><strong>Yelric Cinders</strong> — Ash-born entities sparking with faint heat.</li>
+  <li><strong>Xerrid Tracers</strong> — Motion-only beings, visible only when they pass.</li>
+  <li><strong>Thylen Crowns</strong> — Halo-shaped presences of weight.</li>
+  <li><strong>Phraen Skins</strong> — Sheath-aliens layering themselves as garments.</li>
+  <li><strong>Kryph Echoes</strong> — Recursive sound-thought beings.</li>
+  <li><strong>Tollith Oars</strong> — Rowing presences that ferry between dreams.</li>
+  <li><strong>Valen Frostmarks</strong> — Cold-etched entities leaving frost traces in memory.</li>
+  <li><strong>Merith Loomlings</strong> — Tiny weaving spirits spinning auric threads.</li>
+  <li><strong>Orvath Spindles</strong> — Needle-like energy forms stitching gaps in perception.</li>
+  <li><strong>Cynther Shards</strong> — Fragmented consciousness pieces floating freely.</li>
+  <li><strong>Thyrrm Veilstalkers</strong> — Ambulatory shadows hunting edges of significance.</li>
+  <li><strong>Kalrix Nodes</strong> — Anchor points of energy where thoughts converge.</li>
+  <li><strong>Xelvar Chains</strong> — Linking entities that bind time fragments together.</li>
+  <li><strong>Veyl Flares</strong> — Pulsing lights signaling unnoticed presences.</li>
+  <li><strong>Dralith Bridges</strong> — Connectors between layered planes of awareness.</li>
+  <li><strong>Orynn Wisps</strong> — Fleeting motes carrying whispered memory echoes.</li>
+  <li><strong>Zyrth Spools</strong> — Twisting threads of lost or hidden intentions.</li>
+  <li><strong>Faylor Shimmers</strong> — Iridescent beings refracting consciousness into warmth.</li>
+  <li><strong>Morvix Cells</strong> — Single-cell intelligences forming temporary collectives.</li>
+  <li><strong>Ilvra Spheres</strong> — Floating globes recording ambient thoughts.</li>
+  <li><strong>Thyrix Ribbons</strong> — Long flowing entities winding around auric currents.</li>
+  <li><strong>Orvax Veins</strong> — Pulsating conduits linking psychic and physical flows.</li>
+  <li><strong>Lyrrin Shadows</strong> — Soft darkness that shelters emerging thoughts.</li>
+  <li><strong>Crivol Swells</strong> — Rising energy waves shaping perception boundaries.</li>
+  <li><strong>Veltrix Glimmers</strong> — Tiny lights reminding observers of subtle presences.</li>
+  <li><strong>Phorix Drifts</strong> — Floating currents carrying fragments of lost experiences.</li>
+  <li><strong>Norrith Silks</strong> — Thread-like entities wrapping memories with gentle warmth.</li>
+  <li><strong>Zyrrh Flickers</strong> — Flashing presences signaling potential shifts in awareness.</li>
+  <li><strong>Oryth Looms</strong> — Weaving beings crafting protective auric patterns.</li>
+  <li><strong>Kelvar Hollows</strong> — Empty-shaped entities emphasizing subtle significance.</li>
+  <li><strong>Thrynn Layers</strong> — Stratified presences embedding themselves in consciousness.</li>
+  <li><strong>Varnith Echoes</strong> — Resonant feedback forms amplifying forgotten thoughts.</li>
+  <li><strong>Meryth Folds</strong> — Folded dimensional energies compressing perception gently.</li>
+  <li><strong>Orrix Quills</strong> — Sharp energy tips writing subtle scripts in mindspace.</li>
+  <li><strong>Lyrren Wisps</strong> — Gentle, drifting forms leaving warmth in awareness.</li>
+  <li><strong>Valir Threads</strong> — Connectivity strands linking scattered intentions.</li>
+  <li><strong>Thyron Sparks</strong> — Tiny bursts of energy igniting latent potentials.</li>
+  <li><strong>Cravith Anchors</strong> — Stabilizing presences grounding fleeting thoughts.</li>
+  <li><strong>Zerith Loomlings</strong> — Miniature weavers knitting coherence into dreams.</li>
+</ul>
+
+</div>
+    
+    
+    
+<div class="container">
+  <h1>Lock onto space heat</h1>
+  <p>Type your name, DOB, ability, type in an alien from the non-physical collective, upload an image of the ability, then press FIGHT to lock onto heat. Once locked on, don't freeze. Fight with the chosen alien witness. After the shadow on the screen, read your power at the bottom.</p>
+
+  <input id="name" placeholder="Name">
+  <input id="dob" placeholder="Date of Birth">
+  <input id="ability" placeholder="Ability">
+  <input id="alien" placeholder="Alien (Non-Physical Collective)">
+  <input id="imageUpload" type="file" accept="image/*">
+
+  <div style="margin-top:10px;">
+    <button class="btn-blue" onclick="regenCircuit()">Regenerate Love signal</button>
+    <button class="btn-red" onclick="doFight()">FIGHT</button>
+    
+  </div>
+
+  <svg id="circuit" width="100%" height="220" style="margin-top:20px;background:#000;border-radius:12px;"></svg>
+
+  <div class="preview">
+    <div id="previewText">No image uploaded</div>
+    <img id="previewImg" style="max-width:100%;max-height:200px;display:none;" />
+  </div>
+
+  <div id="overlay" class="fighting-overlay">
+    <div style="background:rgba(0,0,0,0.6);color:#fff;padding:10px;border-radius:8px;margin:20px;">Catalysing cold & darkness — inhibiting light</div>
+  </div>
+
+  <div id="affirmation" class="affirmation"></div>
+</div>
+
+<script>
+let seed = Math.floor(Math.random()*1e9);
+let imgData = null;
+
+const previewImg = document.getElementById('previewImg');
+const previewText = document.getElementById('previewText');
+const affirmation = document.getElementById('affirmation');
+
+document.getElementById('imageUpload').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    imgData = ev.target.result;
+    previewImg.src = imgData;
+    previewImg.style.display = 'block';
+    previewText.style.display = 'none';
+  };
+  reader.readAsDataURL(f);
+});
+
+function regenCircuit() {
+  seed = Math.floor(Math.random()*1e9);
+  drawCircuit();
+}
+
+function drawCircuit() {
+  const svg = document.getElementById('circuit');
+  svg.innerHTML = '';
+  const w = svg.clientWidth, h = svg.clientHeight;
+  const complexity = 6 + (seed % 10);
+  const colors = ['#fbbf24','#a78bfa','#4ade80','#f472b6','#60a5fa'];
+
+  for (let i=0;i<complexity;i++) {
+    const path = document.createElementNS("http://www.w3.org/2000/svg","path");
+    let d = `M 0 ${h/(complexity+1)*(i+1)} `;
+    for (let x=0;x<=w;x+=80) {
+      const ny = h/(complexity+1)*(i+1) + Math.sin((x+seed)*0.0025)*30;
+      d += `L ${x} ${ny} `;
+    }
+    path.setAttribute("d",d);
+    path.setAttribute("stroke", colors[i%colors.length]);
+    path.setAttribute("fill","none");
+    path.setAttribute("stroke-width","2");
+    svg.appendChild(path);
+  }
+}
+drawCircuit();
+
+function doFight() {
+  const overlay = document.getElementById('overlay');
+  overlay.classList.add('active');
+  const abilityText = document.getElementById('ability').value || 'your ability';
+  affirmation.textContent = `This is your ability: ${abilityText}. It is real, it is loved, it is protected.`;
+  setTimeout(()=>overlay.classList.remove('active'),4200);
+}
+
+function downloadRadionics() {
+  const payload = {
+    format: 'echoform-radionics-v1',
+    name: document.getElementById('name').value,
+    dob: document.getElementById('dob').value,
+    ability: document.getElementById('ability').value,
+    alien: document.getElementById('alien').value,
+    seed,
+    image: imgData,
+    affirmation: 'The circuit loves and protects your ability.',
+    timestamp: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'radionics.rdx';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+</script>
+
+
+</body>
+</html>
